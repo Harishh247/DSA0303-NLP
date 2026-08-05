@@ -1,0 +1,28 @@
+import matplotlib.pyplot as plt
+
+epochs = [1, 2, 3, 4, 5, 6, 7, 8]
+training_loss = [3.0, 2.6, 2.3, 2.1, 1.9, 1.7, 1.6, 1.4]
+validation_loss = [2.7, 2.3, 2.1, 2.0, 2.2, 2.5, 2.8, 3.1]
+
+best_epoch = epochs[validation_loss.index(min(validation_loss))]
+
+print("Optimal Generalization Epoch:", best_epoch)
+
+print("\nObservations:")
+print("- Validation loss decreases until Epoch", best_epoch)
+print("- After Epoch", best_epoch, "validation loss increases while training loss keeps decreasing.")
+print("- This indicates overfitting starts after Epoch", best_epoch)
+
+print("\nRecommended Regularization Techniques:")
+print("1. Dropout - Randomly disables neurons during training, reducing overfitting.")
+print("2. L2 Regularization (Weight Decay) - Penalizes large weights, improving generalization.")
+
+plt.figure(figsize=(8,5))
+plt.plot(epochs, training_loss, marker='o', label='Training Loss')
+plt.plot(epochs, validation_loss, marker='s', label='Validation Loss')
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.title("Training vs Validation Loss")
+plt.legend()
+plt.grid(True)
+plt.show()
